@@ -1,0 +1,242 @@
+[
+  {
+    "slug": "web-development",
+    "iconName": "Code",
+    "title": "Web Development",
+    "desc": "Create stunning, responsive websites and web applications that drive results.",
+    "bullets": ["Custom Development", "E-commerce Solutions", "CMS Integration", "API Development"],
+    "color": "220 20% 75%",
+    "overview": "Launch powerful, responsive web applications tailored to your business. We build custom solutions using modern frameworks, ensuring fast performance, SEO optimization, and seamless user experiences across all devices.",
+    "process": [
+      { "step": "Discovery & Planning", "detail": "Understanding your goals, audience, and technical requirements." },
+      { "step": "Design & Prototyping", "detail": "Creating wireframes and interactive prototypes for validation." },
+      { "step": "Development & Testing", "detail": "Building with modern tech stack and rigorous quality assurance." },
+      { "step": "Launch & Support", "detail": "Deployment, monitoring, and ongoing maintenance." }
+    ],
+    "benefits": ["Faster Time to Market", "Cost Efficiency", "Expert Team", "Scalable Solutions"],
+    "techStack": ["React", "Next.js", "Node.js", "TypeScript", "PostgreSQL"],
+    "stats": { "projects": "120+", "satisfaction": "99%" },
+    "caseStudy": {
+      "client": "RetailFlow",
+      "industry": "E-commerce",
+      "challenge": "Legacy e-commerce platform with slow load times and 3% conversion rate.",
+      "solution": "Built a modern React-based storefront with optimized performance and personalized recommendations.",
+      "results": ["68% faster page loads", "2.4x conversion rate increase", "$1.2M additional annual revenue"]
+    },
+    "pricing": [
+      { "tier": "Starter", "price": "Custom", "duration": "2-4 weeks", "features": ["Landing Page / Brochure Site", "Responsive Design", "Basic SEO", "1 Month Support"] },
+      { "tier": "Professional", "price": "Custom", "duration": "4-8 weeks", "features": ["Custom Web Application", "CMS Integration", "API Development", "Advanced SEO", "3 Months Support"], "popular": true },
+      { "tier": "Enterprise", "price": "Custom", "duration": "8-16 weeks", "features": ["Full-Stack Platform", "Microservices Architecture", "CI/CD Pipeline", "Performance Optimization", "12 Months Support"] }
+    ]
+  },
+  {
+    "slug": "mobile-app-development",
+    "iconName": "Smartphone",
+    "title": "Mobile App Development",
+    "desc": "Build native and cross-platform mobile applications for iOS and Android.",
+    "bullets": ["React Native", "Flutter", "Native iOS/Android", "Progressive Web Apps"],
+    "color": "225 30% 65%",
+    "overview": "Deliver exceptional mobile experiences with native and cross-platform apps. From concept to App Store, we handle the entire lifecycle with a focus on performance, usability, and user retention.",
+    "process": [
+      { "step": "Concept Validation", "detail": "Market research and feasibility analysis for your app idea." },
+      { "step": "UI/UX Design", "detail": "Mobile-first design with platform-specific guidelines." },
+      { "step": "Agile Development", "detail": "Iterative sprints with regular demos and feedback loops." },
+      { "step": "Store Submission", "detail": "App store optimization and launch strategy." }
+    ],
+    "benefits": ["Cross-Platform Reach", "Native Performance", "Offline Capabilities", "Push Notifications"],
+    "techStack": ["React Native", "Flutter", "Swift", "Kotlin", "Firebase"],
+    "stats": { "projects": "80+", "satisfaction": "98%" },
+    "caseStudy": {
+      "client": "HealthBridge",
+      "industry": "Healthcare",
+      "challenge": "No mobile presence for patient engagement; appointment no-shows at 25%.",
+      "solution": "Cross-platform app with telemedicine, appointment reminders, and health tracking.",
+      "results": ["No-shows reduced to 8%", "40K+ downloads in 3 months", "4.8★ App Store rating"]
+    },
+    "pricing": [
+      { "tier": "Starter", "price": "Custom", "duration": "4-6 weeks", "features": ["Single Platform (iOS or Android)", "Up to 5 Screens", "Basic Push Notifications", "1 Month Support"] },
+      { "tier": "Professional", "price": "Custom", "duration": "8-12 weeks", "features": ["Cross-Platform (iOS + Android)", "Up to 15 Screens", "API Integration", "Analytics Dashboard", "3 Months Support"], "popular": true },
+      { "tier": "Enterprise", "price": "Custom", "duration": "12-20 weeks", "features": ["Native iOS + Android", "Unlimited Screens", "Offline Mode", "Advanced Security", "12 Months Support"] }
+    ]
+  },
+  {
+    "slug": "ai-machine-learning",
+    "iconName": "Brain",
+    "title": "AI | ML & Automations",
+    "desc": "Leverage artificial intelligence to automate processes and gain insights.",
+    "bullets": ["AI Consulting", "ML Models", "Data Analytics", "Automation"],
+    "color": "215 25% 70%",
+    "overview": "Transform your business with intelligent AI solutions. We build custom machine learning models, automate repetitive tasks, and extract actionable insights from your data to drive smarter decisions.",
+    "process": [
+      { "step": "Data Assessment", "detail": "Evaluating data quality, availability, and readiness." },
+      { "step": "Model Development", "detail": "Training and optimizing ML models for your use case." },
+      { "step": "Integration", "detail": "Seamlessly embedding AI into your existing workflows." },
+      { "step": "Monitoring & Iteration", "detail": "Continuous model improvement and performance tracking." }
+    ],
+    "benefits": ["Automated Workflows", "Predictive Insights", "Cost Reduction", "Competitive Edge"],
+    "techStack": ["Python", "TensorFlow", "PyTorch", "OpenAI", "AWS SageMaker"],
+    "stats": { "projects": "45+", "satisfaction": "97%" },
+    "caseStudy": {
+      "client": "FinPredict",
+      "industry": "Finance",
+      "challenge": "Manual fraud detection missing 15% of fraudulent transactions.",
+      "solution": "Real-time ML-powered fraud detection system with anomaly detection algorithms.",
+      "results": ["97.3% fraud detection rate", "$4.5M saved in first year", "80% faster detection"]
+    },
+    "pricing": [
+      { "tier": "Starter", "price": "Custom", "duration": "2-4 weeks", "features": ["Data Analysis & Insights", "Basic ML Model", "Performance Report", "1 Month Support"] },
+      { "tier": "Professional", "price": "Custom", "duration": "6-10 weeks", "features": ["Custom ML Pipeline", "Model Training & Optimization", "API Integration", "Dashboard", "3 Months Support"], "popular": true },
+      { "tier": "Enterprise", "price": "Custom", "duration": "12-20 weeks", "features": ["End-to-End AI Platform", "Multiple Models", "Real-Time Processing", "Auto-Retraining", "12 Months Support"] }
+    ]
+  },
+  {
+    "slug": "cloud-solutions",
+    "iconName": "Cloud",
+    "title": "Cloud Solutions",
+    "desc": "Scalable cloud infrastructure and migration services for modern businesses.",
+    "bullets": ["AWS/Azure/GCP", "DevOps", "Migration", "Monitoring"],
+    "color": "230 20% 68%",
+    "overview": "Modernize your infrastructure with enterprise-grade cloud solutions. We design, migrate, and manage cloud environments that scale with your business while optimizing costs and ensuring high availability.",
+    "process": [
+      { "step": "Assessment", "detail": "Evaluating current infrastructure and cloud readiness." },
+      { "step": "Architecture Design", "detail": "Designing scalable, secure cloud architecture." },
+      { "step": "Migration", "detail": "Zero-downtime migration with data integrity guarantees." },
+      { "step": "Optimization", "detail": "Ongoing cost optimization and performance tuning." }
+    ],
+    "benefits": ["Infinite Scalability", "Cost Optimization", "High Availability", "Security Compliance"],
+    "techStack": ["AWS", "Azure", "GCP", "Kubernetes", "Terraform"],
+    "stats": { "projects": "60+", "satisfaction": "99%" },
+    "caseStudy": {
+      "client": "LogiTrack",
+      "industry": "Logistics",
+      "challenge": "On-premise servers hitting capacity limits with 99.2% uptime during peak seasons.",
+      "solution": "Full AWS migration with auto-scaling, containerized microservices, and multi-region deployment.",
+      "results": ["99.99% uptime achieved", "40% infrastructure cost reduction", "10x capacity during peaks"]
+    },
+    "pricing": [
+      { "tier": "Starter", "price": "Custom", "duration": "2-4 weeks", "features": ["Cloud Assessment", "Basic Migration Plan", "Single Service Setup", "1 Month Support"] },
+      { "tier": "Professional", "price": "Custom", "duration": "6-10 weeks", "features": ["Full Cloud Migration", "CI/CD Pipeline", "Monitoring & Alerts", "Cost Optimization", "3 Months Support"], "popular": true },
+      { "tier": "Enterprise", "price": "Custom", "duration": "10-16 weeks", "features": ["Multi-Cloud Strategy", "Kubernetes Orchestration", "Disaster Recovery", "24/7 Monitoring", "12 Months Support"] }
+    ]
+  },
+  {
+    "slug": "database-management",
+    "iconName": "Database",
+    "title": "Database Management",
+    "desc": "Design, optimize, and maintain robust database systems for your applications.",
+    "bullets": ["Database Design", "Performance Optimization", "Backup Solutions", "Migration"],
+    "color": "210 20% 72%",
+    "overview": "Build and maintain high-performance database systems that power your applications reliably. From schema design to query optimization, we ensure your data infrastructure is robust, secure, and lightning-fast.",
+    "process": [
+      { "step": "Analysis", "detail": "Understanding data requirements and access patterns." },
+      { "step": "Schema Design", "detail": "Designing normalized, efficient database schemas." },
+      { "step": "Implementation", "detail": "Setting up databases with proper indexing and security." },
+      { "step": "Maintenance", "detail": "Ongoing monitoring, backups, and performance tuning." }
+    ],
+    "benefits": ["Faster Queries", "Data Integrity", "Automated Backups", "Zero Downtime"],
+    "techStack": ["PostgreSQL", "MongoDB", "Redis", "MySQL", "Elasticsearch"],
+    "stats": { "projects": "90+", "satisfaction": "98%" },
+    "caseStudy": {
+      "client": "DataVault",
+      "industry": "SaaS",
+      "challenge": "Database queries taking 8+ seconds, causing user churn and timeouts.",
+      "solution": "Complete database restructuring with optimized indexing, caching layer, and read replicas.",
+      "results": ["Query time reduced to 120ms", "60% reduction in server costs", "Zero downtime migration"]
+    },
+    "pricing": [
+      { "tier": "Starter", "price": "Custom", "duration": "1-2 weeks", "features": ["Database Audit", "Query Optimization", "Basic Indexing", "1 Month Support"] },
+      { "tier": "Professional", "price": "Custom", "duration": "4-6 weeks", "features": ["Schema Redesign", "Migration Strategy", "Caching Layer", "Monitoring Setup", "3 Months Support"], "popular": true },
+      { "tier": "Enterprise", "price": "Custom", "duration": "6-12 weeks", "features": ["Multi-DB Architecture", "Read Replicas", "Auto-Scaling", "Disaster Recovery", "12 Months Support"] }
+    ]
+  },
+  {
+    "slug": "cybersecurity",
+    "iconName": "Shield",
+    "title": "Cybersecurity",
+    "desc": "Protect your digital assets with comprehensive security solutions tailored to safeguard businesses.",
+    "bullets": ["Security Audits", "Penetration Testing", "Compliance", "Training"],
+    "color": "218 28% 66%",
+    "overview": "Safeguard your business with enterprise-grade cybersecurity. We provide comprehensive security assessments, implement defense strategies, and ensure compliance with industry standards to protect your digital assets.",
+    "process": [
+      { "step": "Security Audit", "detail": "Comprehensive assessment of your security posture." },
+      { "step": "Threat Analysis", "detail": "Identifying vulnerabilities and potential attack vectors." },
+      { "step": "Implementation", "detail": "Deploying security measures and monitoring systems." },
+      { "step": "Training", "detail": "Staff security awareness and incident response training." }
+    ],
+    "benefits": ["Threat Detection", "Compliance Ready", "24/7 Monitoring", "Incident Response"],
+    "techStack": ["SIEM", "WAF", "IDS/IPS", "Zero Trust", "SOC"],
+    "stats": { "projects": "70+", "satisfaction": "99%" },
+    "caseStudy": {
+      "client": "SecureBank",
+      "industry": "Banking",
+      "challenge": "Failed compliance audit with multiple critical vulnerabilities identified.",
+      "solution": "End-to-end security overhaul with zero-trust architecture, SOC setup, and staff training.",
+      "results": ["100% compliance achieved", "Zero breaches in 18 months", "95% staff security awareness"]
+    },
+    "pricing": [
+      { "tier": "Starter", "price": "Custom", "duration": "1-2 weeks", "features": ["Security Assessment", "Vulnerability Report", "Basic Recommendations", "1 Month Support"] },
+      { "tier": "Professional", "price": "Custom", "duration": "4-8 weeks", "features": ["Penetration Testing", "Security Implementation", "Compliance Setup", "Staff Training", "3 Months Support"], "popular": true },
+      { "tier": "Enterprise", "price": "Custom", "duration": "8-16 weeks", "features": ["24/7 SOC Setup", "Zero Trust Architecture", "Incident Response Plan", "Continuous Monitoring", "12 Months Support"] }
+    ]
+  },
+  {
+    "slug": "ui-ux-design",
+    "iconName": "Palette",
+    "title": "UI/UX Design",
+    "desc": "Create intuitive and beautiful user experiences that convert visitors to customers.",
+    "bullets": ["User Research", "Prototyping", "Design Systems", "Usability Testing"],
+    "color": "222 22% 70%",
+    "overview": "Craft delightful user experiences that drive engagement and conversions. Our design team combines research, psychology, and aesthetics to create interfaces that are beautiful, intuitive, and conversion-optimized.",
+    "process": [
+      { "step": "User Research", "detail": "Understanding user needs, behaviors, and pain points." },
+      { "step": "Wireframing", "detail": "Creating low-fidelity layouts for rapid iteration." },
+      { "step": "Visual Design", "detail": "High-fidelity designs with brand consistency." },
+      { "step": "Usability Testing", "detail": "Validating designs with real users." }
+    ],
+    "benefits": ["Higher Conversions", "User Satisfaction", "Brand Consistency", "Accessibility"],
+    "techStack": ["Figma", "Adobe XD", "Framer", "Storybook", "Tailwind"],
+    "stats": { "projects": "100+", "satisfaction": "98%" },
+    "caseStudy": {
+      "client": "EduLearn",
+      "industry": "EdTech",
+      "challenge": "Low user engagement with 70% drop-off rate on the learning platform.",
+      "solution": "Complete UX redesign with gamification, personalized learning paths, and intuitive navigation.",
+      "results": ["Drop-off reduced to 22%", "3.2x session duration increase", "4.9★ user satisfaction"]
+    },
+    "pricing": [
+      { "tier": "Starter", "price": "Custom", "duration": "1-3 weeks", "features": ["UI Audit", "Wireframes (5 screens)", "Style Guide", "1 Revision Round"] },
+      { "tier": "Professional", "price": "Custom", "duration": "4-6 weeks", "features": ["User Research", "Full UI/UX Design", "Design System", "Prototyping", "3 Revision Rounds"], "popular": true },
+      { "tier": "Enterprise", "price": "Custom", "duration": "6-12 weeks", "features": ["In-Depth Research", "Complete Design System", "Multi-Platform Design", "Usability Testing", "Ongoing Support"] }
+    ]
+  },
+  {
+    "slug": "digital-transformation",
+    "iconName": "Zap",
+    "title": "Digital Transformation",
+    "desc": "Modernize your business processes with cutting-edge technology solutions.",
+    "bullets": ["Process Automation", "Legacy Modernization", "Digital Strategy", "Change Management"],
+    "color": "216 26% 68%",
+    "overview": "Reimagine your business for the digital age. We help organizations modernize legacy systems, automate workflows, and adopt new technologies to improve efficiency, reduce costs, and stay competitive.",
+    "process": [
+      { "step": "Assessment", "detail": "Evaluating current processes and identifying opportunities." },
+      { "step": "Strategy", "detail": "Creating a phased digital transformation roadmap." },
+      { "step": "Execution", "detail": "Implementing solutions with minimal business disruption." },
+      { "step": "Adoption", "detail": "Change management and team training for smooth transition." }
+    ],
+    "benefits": ["Process Efficiency", "Cost Savings", "Future-Proofing", "Competitive Advantage"],
+    "techStack": ["RPA", "Low-Code", "APIs", "Microservices", "CI/CD"],
+    "stats": { "projects": "55+", "satisfaction": "97%" },
+    "caseStudy": {
+      "client": "ManufactPro",
+      "industry": "Manufacturing",
+      "challenge": "Manual processes causing 30% operational inefficiency and high error rates.",
+      "solution": "End-to-end digital transformation with RPA, IoT integration, and real-time dashboards.",
+      "results": ["45% efficiency improvement", "$2.8M annual savings", "Error rate reduced by 90%"]
+    },
+    "pricing": [
+      { "tier": "Starter", "price": "Custom", "duration": "2-4 weeks", "features": ["Process Assessment", "Digital Roadmap", "Quick Win Automations", "1 Month Support"] },
+      { "tier": "Professional", "price": "Custom", "duration": "8-12 weeks", "features": ["Full Process Automation", "Legacy System Integration", "Change Management", "Training", "3 Months Support"], "popular": true },
+      { "tier": "Enterprise", "price": "Custom", "duration": "12-24 weeks", "features": ["Organization-Wide Transformation", "Custom Platform Development", "IoT Integration", "Ongoing Optimization", "12 Months Support"] }
+    ]
+  }
+]
