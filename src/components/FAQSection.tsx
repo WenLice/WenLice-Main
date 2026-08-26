@@ -19,7 +19,7 @@ const FAQItem = ({ faq, index }: { faq: typeof faqs[0]; index: number }) => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay: index * 0.06 }}
-      className="border-b border-border/30 last:border-0"
+      className="border-b border-[#171927]/10 last:border-0"
     >
       <button
         type="button"
@@ -29,8 +29,8 @@ const FAQItem = ({ faq, index }: { faq: typeof faqs[0]; index: number }) => {
         aria-controls={`faq-answer-${index}`}
         id={`faq-question-${index}`}
       >
-        <span className="text-sm font-medium text-foreground group-hover:text-primary transition-colors pr-4">{faq.q}</span>
-        <div className="w-7 h-7 rounded-lg flex items-center justify-center bg-secondary/50 shrink-0">
+        <span className="pr-4 text-base font-semibold text-foreground group-hover:text-primary transition-colors">{faq.q}</span>
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#171927]/10">
           {open ? <Minus size={14} className="text-primary" /> : <Plus size={14} className="text-muted-foreground" />}
         </div>
       </button>
@@ -52,18 +52,21 @@ const FAQItem = ({ faq, index }: { faq: typeof faqs[0]; index: number }) => {
 const FAQSection = () => (
   <section className="section-padding relative">
     <div className="section-divider absolute top-0 left-0 right-0" />
-    <div className="container mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-      <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-14">
+    <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="grid gap-12 lg:grid-cols-[.7fr_1.3fr]">
+      <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="lg:sticky lg:top-32 lg:self-start">
         <motion.p initial={{ opacity: 0, letterSpacing: "0.1em" }} whileInView={{ opacity: 1, letterSpacing: "0.2em" }} viewport={{ once: true }} transition={{ duration: 0.8 }}
-          className="text-sm font-semibold text-primary uppercase mb-4">FAQ</motion.p>
-        <h2 className="text-3xl md:text-5xl font-bold text-foreground font-display text-center">
-          Frequently Asked <span className="gradient-text">Questions</span>
+          className="mb-4 text-sm font-semibold uppercase tracking-[.2em] text-primary">FAQ</motion.p>
+        <h2 className="text-4xl font-bold leading-[1.04] tracking-[-.04em] text-foreground md:text-6xl">
+          The useful questions, answered.
         </h2>
+        <p className="mt-6 max-w-sm leading-7 text-muted-foreground">Still curious? Tell us what you’re planning and we’ll give you a direct answer.</p>
       </motion.div>
-      <div className="glass-card p-6 md:p-8">
+      <div className="border-t border-[#171927]/10">
         {faqs.map((faq, i) => (
           <FAQItem key={faq.q} faq={faq} index={i} />
         ))}
+      </div>
       </div>
     </div>
   </section>

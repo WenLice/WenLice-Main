@@ -1,127 +1,33 @@
 import { motion } from "framer-motion";
-import { ArrowRight, ChevronDown } from "lucide-react";
-import { useEffect, useState } from "react";
-import { useMotionValue, useTransform } from "framer-motion";
+import { ArrowRight, Check, MoveUpRight } from "lucide-react";
 
-const words = ["AI Solutions", "ML & Data", "Web Apps", "iOS Apps", "Cloud & DevOps"];
+const delivery = [
+  { no: "01", title: "Find the leverage", text: "Clarify the business problem, the user need, and the outcome worth building toward." },
+  { no: "02", title: "Shape the product", text: "Turn complexity into a focused experience, a practical roadmap, and sound architecture." },
+  { no: "03", title: "Ship with confidence", text: "Build in visible increments, validate continuously, and launch without operational surprises." },
+];
 
-const HeroSection = () => {
-  const [wordIndex, setWordIndex] = useState(0);
-  const [charIndex, setCharIndex] = useState(0);
-  const [deleting, setDeleting] = useState(false);
-
-  useEffect(() => {
-    const word = words[wordIndex];
-    const timeout = setTimeout(() => {
-      if (!deleting) {
-        if (charIndex < word.length) setCharIndex(charIndex + 1);
-        else setTimeout(() => setDeleting(true), 1800);
-      } else {
-        if (charIndex > 0) setCharIndex(charIndex - 1);
-        else { setDeleting(false); setWordIndex((prev) => (prev + 1) % words.length); }
-      }
-    }, deleting ? 40 : 80);
-    return () => clearTimeout(timeout);
-  }, [charIndex, deleting, wordIndex]);
-
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const orbX = useTransform(mouseX, [0, typeof window !== 'undefined' ? window.innerWidth : 1920], [-30, 30]);
-  const orbY = useTransform(mouseY, [0, typeof window !== 'undefined' ? window.innerHeight : 1080], [-30, 30]);
-
-  return (
-    <section
-      onMouseMove={(e) => { mouseX.set(e.clientX); mouseY.set(e.clientY); }}
-      className="relative min-h-screen flex items-center justify-center section-padding pt-28 overflow-hidden"
-    >
-      {/* Subtle grid */}
-      <div className="absolute inset-0 opacity-[0.025]" style={{
-        backgroundImage: "linear-gradient(hsl(220 20% 75%) 1px, transparent 1px), linear-gradient(90deg, hsl(220 20% 75%) 1px, transparent 1px)",
-        backgroundSize: "80px 80px",
-      }} />
-
-      {/* Parallax orbs - navy/silver tones */}
-      <motion.div style={{ x: orbX, y: orbY }}
-        className="absolute top-1/4 left-1/3 w-[500px] h-[500px] rounded-full blur-[150px] pointer-events-none"
-        initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 2 }}
-      >
-        <div className="w-full h-full rounded-full" style={{ background: "hsl(225 30% 50% / 0.07)" }} />
-      </motion.div>
-      <motion.div style={{ x: useTransform(orbX, v => -v * 0.5), y: useTransform(orbY, v => -v * 0.5) }}
-        className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] rounded-full blur-[130px] pointer-events-none"
-        initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 2, delay: 0.5 }}
-      >
-        <div className="w-full h-full rounded-full" style={{ background: "hsl(220 15% 60% / 0.05)" }} />
-      </motion.div>
-
-      <div className="container mx-auto text-center relative z-10 max-w-7xl 2xl:max-w-[1440px] px-4 sm:px-6 lg:px-8">
-        <motion.div initial={{ opacity: 0, y: 20, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.6, type: "spring" }}
-          className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full border border-primary/15 bg-primary/5 backdrop-blur-sm mb-6"
-        >
-          <span className="glow-dot" />
-          <span className="text-xs font-medium text-muted-foreground tracking-wide">Trusted by 5+ companies worldwide</span>
-        </motion.div>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-sm md:text-base font-medium uppercase tracking-[0.25em] text-primary/70 mb-8"
-        >
-          Innovating Tomorrow — Today
-        </motion.p>
-
-        <motion.h1 initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2, type: "spring", damping: 20 }}
-          className="text-5xl sm:text-6xl md:text-8xl font-extrabold leading-[1.05] tracking-tight text-balance font-display"
-        >
-          <span className="text-foreground">We Build</span><br />
-          <span className="gradient-text text-glow">{words[wordIndex].substring(0, charIndex)}</span>
-          <span className="inline-block w-[3px] h-[0.8em] bg-primary ml-1 align-middle animate-pulse" />
-        </motion.h1>
-
-        <motion.p initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.3 }}
-          className="mt-8 text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto text-balance leading-relaxed text-center"
-        >
-          End-to-end IT solutions — from stunning web applications to scalable cloud infrastructure. We turn your vision into reality.
-        </motion.p>
-
-        <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.45 }}
-          className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4"
-        >
-          <a href="#contact" className="btn-primary group">
-            Start Your Project <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-          </a>
-          <a href="#services" className="btn-outline">Explore Services</a>
-        </motion.div>
-
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1, duration: 1 }}
-          className="mt-24 relative overflow-hidden"
-        >
-          <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-background to-transparent z-10" />
-          <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-background to-transparent z-10" />
-          <div className="flex animate-marquee whitespace-nowrap">
-            {[...Array(2)].map((_, setIdx) => (
-              <div key={setIdx} className="flex items-center gap-10 mx-5">
-                {["React", "Swift", "TypeScript", "AWS", "Docker", "Kubernetes", "Node.js", "PostgreSQL", "GraphQL", "Terraform", "Python", "Flutter"].map((tech) => (
-                  <span key={`${setIdx}-${tech}`} className="text-sm font-mono text-muted-foreground/55 tracking-wider uppercase">{tech}</span>
-                ))}
-              </div>
-            ))}
-          </div>
-        </motion.div>
-
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.5 }} className="mt-16">
-          <motion.div animate={{ y: [0, 8, 0] }} transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}>
-            <ChevronDown size={20} className="mx-auto text-muted-foreground/30" />
-          </motion.div>
-        </motion.div>
+const HeroSection = () => (
+  <section className="studio-hero relative min-h-screen overflow-hidden pt-24">
+    <div className="studio-grid absolute inset-0" />
+    <motion.div className="studio-orb studio-orb-a" animate={{ x: [0, 35, -15, 0], y: [0, -25, 20, 0] }} transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }} />
+    <motion.div className="studio-orb studio-orb-b" animate={{ x: [0, -28, 12, 0], y: [0, 30, -10, 0] }} transition={{ duration: 19, repeat: Infinity, ease: "easeInOut" }} />
+    <div className="container relative z-10 mx-auto grid min-h-[calc(100vh-6rem)] max-w-7xl items-center gap-16 px-6 py-12 lg:-translate-y-6 lg:grid-cols-[1.08fr_.92fr] lg:px-8">
+      <div>
+        <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="studio-kicker mb-8">Innovating Tomorrow — Today</motion.div>
+        <motion.h1 initial={{ opacity: 0, y: 34 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .75 }} className="max-w-4xl text-[3.25rem] font-semibold leading-[.95] tracking-[-.065em] text-[#171927] sm:text-6xl lg:text-[5.6rem]">Complex technology. <span className="studio-outline">Clear business</span> progress.</motion.h1>
+        <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .16 }} className="mt-8 max-w-2xl text-lg leading-8 text-slate-600">WenLice turns ambitious ideas into dependable web, mobile, AI, and cloud products—designed around the people who use them and the business they need to move.</motion.p>
+        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .28 }} className="mt-9 flex flex-wrap gap-3"><a href="#contact" className="studio-primary">Bring us the challenge <ArrowRight size={16} /></a><a href="#portfolio" className="studio-secondary">See what we have built <MoveUpRight size={16} /></a></motion.div>
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .45 }} className="mt-10 flex flex-wrap gap-x-6 gap-y-3">{["Senior team involvement", "Weekly working demos", "Support beyond launch"].map((item) => <span key={item} className="flex items-center gap-2 text-sm font-medium text-slate-600"><span className="grid h-5 w-5 place-items-center rounded-full bg-[#c8c9cb] text-[#151b2b]"><Check size={12} /></span>{item}</span>)}</motion.div>
       </div>
-    </section>
-  );
-};
+      <div className="relative mx-auto w-full max-w-[510px]">
+        <div className="mb-4 flex items-center justify-between px-1 text-[10px] font-bold uppercase tracking-[.22em] text-slate-500"><span>Our delivery system</span><span>Strategy → Scale</span></div>
+        <div className="space-y-3">{delivery.map((item, i) => <motion.article key={item.no} initial={{ opacity: 0, x: 45, rotate: 1.5 }} animate={{ opacity: 1, x: 0, rotate: i === 1 ? -1 : i === 2 ? .7 : 0 }} transition={{ delay: .25 + i * .12, duration: .6 }} whileHover={{ x: -8, rotate: 0 }} className={`studio-card ${i === 1 ? "studio-card-blue" : ""}`}><span className="font-mono text-xs font-bold">{item.no}</span><div><h3 className="text-xl font-bold tracking-[-.025em]">{item.title}</h3><p className="mt-2 text-sm leading-6 opacity-70">{item.text}</p></div><MoveUpRight size={18} /></motion.article>)}</div>
+        <motion.div animate={{ rotate: 360 }} transition={{ duration: 14, repeat: Infinity, ease: "linear" }} className="studio-seal"><span>THINK</span><span>DESIGN</span><span>BUILD</span><span>SCALE</span></motion.div>
+      </div>
+    </div>
+    <div className="absolute bottom-0 left-1/2 h-px w-[400px] -translate-x-1/2 bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
+  </section>
+);
 
 export default HeroSection;

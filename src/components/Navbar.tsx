@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Sun, Moon } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Link } from "react-router-dom";
-import { useTheme } from "next-themes";
 import logo from "@/assets/logo.png";
 
 const navLinks = [
@@ -14,65 +13,52 @@ const navLinks = [
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
-  const { theme, setTheme } = useTheme();
 
   return (
     <motion.nav
       initial={{ y: -40, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
-      className="fixed top-0 left-0 right-0 z-50 border-b border-border/40 bg-background/80 backdrop-blur-xl"
+      className="fixed left-0 right-0 top-0 z-50 px-3 pt-3 sm:px-5"
       role="navigation"
       aria-label="Main navigation"
     >
-      <div className="container mx-auto flex items-center justify-between h-16 px-6">
+      <div className="container relative mx-auto flex h-[68px] max-w-7xl items-center justify-between rounded-[1.4rem] border border-[#171927]/10 bg-[#f8f5ee]/90 px-4 shadow-[0_18px_50px_-32px_rgba(21,27,43,.55)] backdrop-blur-xl sm:px-5">
+        <div className="absolute left-1/2 top-0 h-px w-40 -translate-x-1/2 bg-gradient-to-r from-transparent via-[#151b2b]/30 to-transparent" />
         <Link
           to="/"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="flex items-center gap-3 focus-visible:outline focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-md"
+          className="flex items-center gap-3 rounded-xl focus-visible:outline focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
-          <img src={logo} alt="WenLice logo" className="h-9 w-9 rounded-md" />
-          <span className="text-lg font-bold tracking-tight text-foreground">WenLice</span>
+          <img src={logo} alt="WenLice logo" className="h-10 w-10 rounded-xl border border-[#151b2b]/10 shadow-sm" />
+          <span className="flex flex-col"><span className="text-lg font-bold leading-none tracking-[-.035em] text-[#171927]">WenLice<span className="text-[#8b8e93]">.</span></span></span>
         </Link>
 
-        <div className="hidden md:flex items-center gap-8">
-          {navLinks.map((l) => (
-            <a
-              key={l.label}
-              href={l.href}
-              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors focus-visible:outline focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-md"
-            >
-              {l.label}
-            </a>
-          ))}
-          <button
-            type="button"
-            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-            className="p-2 rounded-lg text-muted-foreground hover:text-foreground transition-colors focus-visible:outline focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            aria-label={theme !== "light" ? "Switch to light theme" : "Switch to dark theme"}
-          >
-            {theme !== "light" ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
+        <div className="hidden items-center gap-3 md:flex">
+          <div className="flex items-center gap-1 rounded-full border border-[#171927]/8 bg-white/45 p-1">
+            {navLinks.map((l) => (
+              <a
+                key={l.label}
+                href={l.href}
+                className="group relative rounded-full px-3.5 py-2 text-xs font-semibold text-slate-600 transition-colors hover:bg-[#c8c9cb]/35 hover:text-[#151b2b] focus-visible:outline focus-visible:ring-2 focus-visible:ring-primary/50"
+              >
+                {l.label}
+                <span className="absolute bottom-1 left-1/2 h-0.5 w-0 -translate-x-1/2 rounded-full bg-[#151b2b] transition-all group-hover:w-4" />
+              </a>
+            ))}
+          </div>
           <a
             href="#contact"
-            className="text-sm font-semibold px-5 py-2 rounded-lg bg-primary text-primary-foreground hover:opacity-90 transition-opacity focus-visible:outline focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="group inline-flex items-center gap-3 rounded-full bg-[#151b2b] py-1.5 pl-5 pr-1.5 text-xs font-bold text-white shadow-lg shadow-slate-900/15 transition-transform hover:-translate-y-0.5 hover:bg-[#202a40] focus-visible:outline focus-visible:ring-2 focus-visible:ring-slate-700"
           >
-            Get Started
+            Start a project <span className="grid h-8 w-8 place-items-center rounded-full bg-[#c8c9cb] text-[#151b2b] transition-transform group-hover:rotate-45"><ArrowUpRight size={14} /></span>
           </a>
         </div>
 
-        <div className="flex md:hidden items-center gap-2">
+        <div className="flex items-center gap-2 md:hidden">
           <button
             type="button"
-            onClick={() => setTheme(theme !== "light" ? "light" : "dark")}
-            className="p-2 text-foreground focus-visible:outline focus-visible:ring-2 focus-visible:ring-primary/50 rounded-lg"
-            aria-label={theme !== "light" ? "Switch to light theme" : "Switch to dark theme"}
-          >
-            {theme !== "light" ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
-          <button
-            type="button"
-            className="text-foreground p-2 focus-visible:outline focus-visible:ring-2 focus-visible:ring-primary/50 rounded-lg"
+            className="rounded-full border border-[#151b2b]/10 bg-white/55 p-2.5 text-foreground focus-visible:outline focus-visible:ring-2 focus-visible:ring-primary/50"
             onClick={() => setOpen(!open)}
             aria-expanded={open}
             aria-controls="nav-menu"
@@ -90,15 +76,15 @@ const Navbar = () => {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="md:hidden overflow-hidden border-t border-border/40 bg-background/95 backdrop-blur-xl"
+            className="mt-2 overflow-hidden rounded-[1.4rem] border border-[#171927]/10 bg-[#f8f5ee]/95 shadow-[0_20px_50px_-32px_rgba(21,27,43,.6)] backdrop-blur-xl md:hidden"
           >
-            <div className="flex flex-col gap-4 p-6">
+            <div className="flex flex-col gap-2 p-4">
               {navLinks.map((l) => (
                 <a
                   key={l.label}
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  className="text-base font-medium text-muted-foreground hover:text-foreground transition-colors focus-visible:outline focus-visible:ring-2 focus-visible:ring-primary/50 rounded-md"
+                  className="rounded-xl px-4 py-3 text-sm font-semibold text-muted-foreground transition-colors hover:bg-[#c8c9cb]/30 hover:text-foreground focus-visible:outline focus-visible:ring-2 focus-visible:ring-primary/50"
                 >
                   {l.label}
                 </a>
@@ -106,7 +92,7 @@ const Navbar = () => {
               <a
                 href="#contact"
                 onClick={() => setOpen(false)}
-                className="text-sm font-semibold px-5 py-2.5 rounded-lg bg-primary text-primary-foreground text-center focus-visible:outline focus-visible:ring-2 focus-visible:ring-primary/50"
+                className="rounded-xl bg-[#151b2b] px-5 py-3 text-center text-sm font-semibold text-white focus-visible:outline focus-visible:ring-2 focus-visible:ring-primary/50"
               >
                 Get Started
               </a>

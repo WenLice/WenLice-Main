@@ -16,9 +16,9 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
 const inputClassName =
-  "w-full px-4 py-3 rounded-xl bg-secondary/40 border border-border/50 text-foreground text-sm placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/30 transition-all";
+  "w-full px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-white text-sm placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-white/30 transition-all";
 const labelClassName =
-  "text-xs font-medium text-muted-foreground uppercase tracking-wider";
+  "text-xs font-medium text-slate-400 uppercase tracking-wider";
 
 const ContactSection = () => {
   const [submitted, setSubmitted] = useState(false);
@@ -78,53 +78,45 @@ const ContactSection = () => {
       {/* Background glow */}
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] rounded-full blur-[160px] bg-primary/4 pointer-events-none" />
 
-      <div className="container mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 sm:px-6 lg:px-8 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-14"
-        >
-          <p className="text-sm font-semibold text-primary uppercase tracking-[0.2em] mb-4">Get In Touch</p>
-          <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold text-foreground font-display text-center">
-            Let's Build Something{" "}
-            <span className="gradient-text">Great</span>
-          </h2>
-        </motion.div>
-
-        <div className="grid lg:grid-cols-5 gap-8">
+      <div className="container relative z-10 mx-auto max-w-7xl rounded-[2.25rem] border border-[#171927] bg-[#171927] px-7 py-12 text-white shadow-[0_35px_100px_-55px_rgba(23,25,39,.55)] sm:px-10 lg:px-14 lg:py-16">
+        <div className="grid gap-10 lg:grid-cols-[1.12fr_.88fr] lg:items-start lg:gap-14">
           {/* Contact info cards */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="lg:col-span-2 space-y-5"
+            className="flex flex-col pt-4 lg:pt-6"
           >
+            <div className="mb-9">
+              <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-[#ff8b76]">Start with the problem</p>
+              <h2 className="text-4xl font-bold tracking-[-.04em] text-white md:text-5xl">You do not need a perfect brief to begin.</h2>
+              <p className="mt-5 max-w-lg text-base leading-7 text-slate-300">Tell us what is changing, what is slowing the business down, or what you want customers to do better. We’ll help turn that into a practical first move.</p>
+            </div>
+            <div className="mt-auto">
             {[
-              { icon: Mail, label: "Email Us", value: "Info@wenlice.com" },
-              { icon: Phone, label: "Call Us", value: "+91 7070586028" },
-              { icon: MapPin, label: "Location", value: "101, A-61, SEVEN WONDER BUSINESS CENTER, SECTOR-16, NOIDA, UP-201301" },
+              { icon: Mail, value: "Info@wenlice.com" },
+              { icon: Phone, value: "+91 7070586028" },
+              { icon: MapPin, value: "B-128, First Floor, Sector-2, Gautam Buddha Nagar,\nNoida, Uttar Pradesh, India - 201301", multiline: true },
             ].map((item, i) => (
               <motion.div
-                key={item.label}
+                key={item.value}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.1 }}
                 whileHover={{ x: 4 }}
-                className="glass-card p-5 flex items-center gap-4"
+                className="flex items-center gap-4 border-b border-white/10 p-5 last:border-0"
               >
-                <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                  <item.icon size={18} className="text-primary" />
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#c8c9cb]/20 bg-[#c8c9cb]/10">
+                  <item.icon size={18} className="text-[#c8c9cb]" />
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground uppercase tracking-wider">{item.label}</p>
-                  <p className="text-sm font-medium text-foreground mt-0.5">{item.value}</p>
+                  <p className={`text-sm font-medium leading-6 text-white ${item.multiline ? "whitespace-pre-line" : ""}`}>{item.value}</p>
                 </div>
               </motion.div>
             ))}
+            </div>
           </motion.div>
 
           {/* Contact form */}
@@ -133,7 +125,7 @@ const ContactSection = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="lg:col-span-3 glass-card p-8"
+            className="rounded-[1.5rem] border border-white/10 bg-white/[.04] p-8 lg:self-center"
           >
             {submitted ? (
               <motion.div
@@ -145,10 +137,10 @@ const ContactSection = () => {
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
                   transition={{ type: "spring", damping: 12 }}
-                  className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-5"
-                  style={{ boxShadow: "0 0 40px -8px hsl(217 91% 60% / 0.3)" }}
+                  className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-[#c8c9cb]/10"
+                  style={{ boxShadow: "0 0 40px -8px rgba(200, 201, 203, 0.3)" }}
                 >
-                  <Send size={26} className="text-primary" />
+                  <Send size={26} className="text-[#c8c9cb]" />
                 </motion.div>
                 <h3 className="text-xl font-semibold text-foreground mb-2 font-display">Message Sent!</h3>
                 <p className="text-muted-foreground text-center">We'll get back to you within 24 hours.</p>
@@ -238,7 +230,7 @@ const ContactSection = () => {
                     disabled={isSubmitting}
                     whileHover={!isSubmitting ? { scale: 1.02 } : undefined}
                     whileTap={!isSubmitting ? { scale: 0.98 } : undefined}
-                    className="btn-primary w-full justify-center focus-visible:outline focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                    className="!mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#c8c9cb] px-7 py-3.5 text-sm font-semibold text-[#151b2b] shadow-[0_14px_32px_-18px_rgba(200,201,203,.75)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-white focus-visible:outline focus-visible:ring-2 focus-visible:ring-[#c8c9cb]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#171927] disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {isSubmitting ? (
                       <>

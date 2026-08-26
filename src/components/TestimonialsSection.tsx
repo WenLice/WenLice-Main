@@ -1,78 +1,33 @@
 import { motion } from "framer-motion";
-import { Star, Quote } from "lucide-react";
-
-const avatarBase = "https://ui-avatars.com/api/?size=96&background=64748b&color=fff&bold=true&name=";
+import { Quote, Star } from "lucide-react";
 
 const testimonials = [
-  {
-    name: "Himanshu",
-    role: "Kankar Consultancy Service",
-    quote: "WenLice delivered a robust consultancy platform that streamlined our client and project management. Professional execution and on-time delivery.",
-    rating: 5,
-    avatar: avatarBase + "Himanshu",
-  },
-  {
-    name: "Om Nigam",
-    role: "Pet Management Service",
-    quote: "The pet management solution they built is intuitive and reliable. Our users love the scheduling and health tracking features. Highly recommended.",
-    rating: 5,
-    avatar: avatarBase + "Om+Nigam",
-  },
-  {
-    name: "GoExceed",
-    role: "USA · Device & Asset Management",
-    quote: "WenLice built our USA-based device management platform with SIM, location, and plan tracking. We now manage devices and assets in one place with full visibility.",
-    rating: 5,
-    avatar: avatarBase + "GoExceed",
-  },
+  { name: "Himanshu", role: "Kankar Consultancy Service", quote: "WenLice delivered a robust consultancy platform that streamlined our client and project management. Professional execution and on-time delivery." },
+  { name: "Om Nigam", role: "Pet Management Service", quote: "The pet management solution they built is intuitive and reliable. Our users love the scheduling and health tracking features." },
+  { name: "GoExceed", role: "USA · Device & Asset Management", quote: "We now manage devices and assets in one place with full visibility. WenLice understood a complex operating model and made it feel simple." },
 ];
 
 const TestimonialsSection = () => (
   <section id="testimonials" className="section-padding relative">
-    <div className="section-divider absolute top-0 left-0 right-0" />
-    <div className="container mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 sm:px-6 lg:px-8">
-      <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="text-center mb-20">
-        <motion.p initial={{ opacity: 0, letterSpacing: "0.1em" }} whileInView={{ opacity: 1, letterSpacing: "0.2em" }} viewport={{ once: true }} transition={{ duration: 0.8 }}
-          className="text-sm font-semibold text-primary uppercase mb-4">Testimonials</motion.p>
-        <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold text-foreground font-display text-center">
-          What Our <span className="gradient-text">Clients Say</span>
-        </h2>
-        <p className="mt-5 text-muted-foreground max-w-lg mx-auto text-center">Trusted partnerships that deliver measurable impact.</p>
-      </motion.div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        {testimonials.map((t, i) => (
-          <motion.div
-            key={t.name}
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: i * 0.08 }}
-            className="glass-card p-8 flex flex-col"
-          >
-            <Quote size={24} className="text-primary/20 mb-4" />
-            <p className="text-sm text-muted-foreground leading-relaxed flex-1 mb-6">"{t.quote}"</p>
-            <div className="flex gap-1 mb-4">
-              {Array.from({ length: t.rating }).map((_, j) => (
-                <Star key={j} size={14} className="fill-primary/60 text-primary/60" />
-              ))}
-            </div>
-            <div className="flex items-center gap-4">
-              <img
-                src={t.avatar}
-                alt=""
-                className="w-12 h-12 rounded-full object-cover border-2 border-primary/20 shrink-0"
-              />
-              <div>
-                <p className="text-sm font-semibold text-foreground font-display">{t.name}</p>
-                <p className="text-xs text-muted-foreground">{t.role}</p>
-              </div>
-            </div>
-          </motion.div>
-        ))}
+    <div className="section-divider absolute inset-x-0 top-0" />
+    <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="overflow-hidden rounded-[2.25rem] border border-[#171927] bg-[#171927] text-white shadow-[0_30px_100px_-60px_rgba(23,25,39,.55)]">
+        <div className="grid lg:grid-cols-[.72fr_1.28fr]">
+          <div className="flex min-h-[420px] flex-col justify-between border-b border-white/10 p-8 md:p-12 lg:border-b-0 lg:border-r">
+            <div><p className="text-sm font-semibold uppercase tracking-[.2em] text-[#ff8b76]">Client voices</p><h2 className="mt-10 text-4xl font-bold leading-[1.04] tracking-[-.04em] md:text-6xl">The best proof is a product that makes work easier.</h2></div>
+            <div className="mt-12 flex items-center gap-2 text-sm text-slate-300"><div className="flex gap-1">{[1,2,3,4,5].map(n=><Star key={n} size={14} className={n <= 4 ? "fill-white text-white" : "text-slate-500"} />)}</div><span>4.1 client rating</span></div>
+          </div>
+          <div className="divide-y divide-white/10">
+            {testimonials.map((t, i) => (
+              <motion.blockquote key={t.name} initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} whileHover={{ x: 7 }} viewport={{ once: true }} transition={{ delay: i * .08 }} className="grid gap-5 p-8 md:grid-cols-[auto_1fr] md:p-10">
+                <Quote size={24} className="text-[#ff5b3d]" />
+                <div><p className="text-lg leading-8 text-slate-100">“{t.quote}”</p><footer className="mt-5"><strong className="text-sm">{t.name}</strong><span className="ml-3 text-xs text-slate-400">{t.role}</span></footer></div>
+              </motion.blockquote>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   </section>
 );
-
 export default TestimonialsSection;

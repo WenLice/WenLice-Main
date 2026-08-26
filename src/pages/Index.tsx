@@ -22,7 +22,7 @@ const Index = () => {
     <div className="min-h-screen bg-background relative">
       <SeoHead />
       <ParticleField />
-      <main id="main-content" className="relative z-10">
+      <main id="main-content" className="editorial-theme relative z-10">
         <Navbar />
         <HeroSection />
         <ServicesSection />

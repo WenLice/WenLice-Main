@@ -9,9 +9,9 @@ const footerLinks = [
 ];
 
 const Footer = () => (
-  <footer className="relative border-t border-border/30 py-14 px-6">
-    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[400px] h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
-    <div className="container mx-auto max-w-6xl">
+  <footer className="relative px-6 py-10">
+    <div className="absolute left-1/2 top-0 h-px w-[400px] -translate-x-1/2 bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
+    <div className="container mx-auto max-w-7xl pt-10">
       <div className="flex flex-col md:flex-row items-center justify-between gap-8">
         <motion.div
           initial={{ opacity: 0 }}
@@ -36,7 +36,7 @@ const Footer = () => (
         </div>
 
         <p className="text-xs text-muted-foreground/60">
-          © 2025 WenLice. All rights reserved.
+          © 2026 WenLice. All rights reserved.
         </p>
       </div>
     </div>
