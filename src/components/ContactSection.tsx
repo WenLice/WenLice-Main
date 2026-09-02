@@ -142,8 +142,8 @@ const ContactSection = () => {
                 >
                   <Send size={26} className="text-[#c8c9cb]" />
                 </motion.div>
-                <h3 className="text-xl font-semibold text-foreground mb-2 font-display">Message Sent!</h3>
-                <p className="text-muted-foreground text-center">We'll get back to you within 24 hours.</p>
+                <h3 className="mb-2 font-display text-xl font-semibold text-white">Message Sent!</h3>
+                <p className="text-center text-slate-300">We'll get back to you within 24 hours.</p>
               </motion.div>
             ) : (
               <Form {...form}>
