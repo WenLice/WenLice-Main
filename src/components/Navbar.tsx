@@ -34,7 +34,7 @@ const Navbar = () => {
           <span className="flex flex-col"><span className="text-lg font-bold leading-none tracking-[-.035em] text-[#171927]">WenLice<span className="text-[#8b8e93]">.</span></span></span>
         </Link>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="absolute left-1/2 hidden -translate-x-1/2 md:block">
           <div className="flex items-center gap-1 rounded-full border border-[#171927]/8 bg-white/45 p-1">
             {navLinks.map((l) => (
               <a
@@ -47,13 +47,14 @@ const Navbar = () => {
               </a>
             ))}
           </div>
-          <a
-            href="#contact"
-            className="group inline-flex items-center gap-3 rounded-full bg-[#151b2b] py-1.5 pl-5 pr-1.5 text-xs font-bold text-white shadow-lg shadow-slate-900/15 transition-transform hover:-translate-y-0.5 hover:bg-[#202a40] focus-visible:outline focus-visible:ring-2 focus-visible:ring-slate-700"
-          >
-            Start a project <span className="grid h-8 w-8 place-items-center rounded-full bg-[#c8c9cb] text-[#151b2b] transition-transform group-hover:rotate-45"><ArrowUpRight size={14} /></span>
-          </a>
         </div>
+
+        <a
+          href="#contact"
+          className="group hidden items-center gap-3 rounded-full bg-[#151b2b] py-1.5 pl-5 pr-1.5 text-xs font-bold text-white shadow-lg shadow-slate-900/15 transition-transform hover:-translate-y-0.5 hover:bg-[#202a40] focus-visible:outline focus-visible:ring-2 focus-visible:ring-slate-700 md:inline-flex"
+        >
+          Start a project <span className="grid h-8 w-8 place-items-center rounded-full bg-[#c8c9cb] text-[#151b2b] transition-transform group-hover:rotate-45"><ArrowUpRight size={14} /></span>
+        </a>
 
         <div className="flex items-center gap-2 md:hidden">
           <button

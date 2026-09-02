@@ -7,9 +7,13 @@ const delivery = [
   { no: "03", title: "Ship with confidence", text: "Build in visible increments, validate continuously, and launch without operational surprises." },
 ];
 
+const gridCells = Array.from({ length: 360 });
+
 const HeroSection = () => (
   <section className="studio-hero relative min-h-screen overflow-hidden pt-24">
-    <div className="studio-grid absolute inset-0" />
+    <div className="studio-grid absolute inset-0" aria-hidden="true">
+      {gridCells.map((_, index) => <span key={index} />)}
+    </div>
     <motion.div className="studio-orb studio-orb-a" animate={{ x: [0, 35, -15, 0], y: [0, -25, 20, 0] }} transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }} />
     <motion.div className="studio-orb studio-orb-b" animate={{ x: [0, -28, 12, 0], y: [0, 30, -10, 0] }} transition={{ duration: 19, repeat: Infinity, ease: "easeInOut" }} />
     <div className="container relative z-10 mx-auto grid min-h-[calc(100vh-6rem)] max-w-7xl items-center gap-16 px-6 py-12 lg:-translate-y-6 lg:grid-cols-[1.08fr_.92fr] lg:px-8">
