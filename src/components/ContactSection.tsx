@@ -131,7 +131,7 @@ const ContactSection = () => {
               <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="text-center py-12"
+                className="flex min-h-[390px] flex-col items-center justify-center text-center"
               >
                 <motion.div
                   initial={{ scale: 0 }}
